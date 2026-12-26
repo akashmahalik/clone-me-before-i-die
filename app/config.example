@@ -1,0 +1,12 @@
+# Copied to ~/.clone-me-before-i-die/config by install.sh. Yours to change, never in the repo.
+
+# Your own message. Leave it empty to get a random line from last_words.txt.
+# The default is polite. Yours does not have to be.
+MESSAGE=""
+
+# Battery percentages that open the page. Each one fires once until you plug in.
+LEVELS="10 5 3"
+
+# For example "Google Chrome". Leave it empty for your default browser.
+# In Chrome the page also notices when you plug in.
+BROWSER=""

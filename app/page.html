@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CHARGE ME</title><style>
+html{background:#fbfaf7}
+html,body{margin:0;height:100%;color:#111;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+h1{text-transform:uppercase;font-size:6vw;font-weight:900;line-height:.95;letter-spacing:-.045em;margin:0;padding:.15em .25em;max-width:92vw;box-sizing:border-box;text-wrap:balance;animation:b 1s steps(1) infinite}
+p{font:700 2vw ui-monospace,Menlo,monospace;margin:5vh 0 0}
+@keyframes b{50%{color:#fbfaf7;background:#111}}
+/* plugged in: light spreads from the cable. Unplugged again: it slowly dims, like a lamp. */
+#light{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 100%,#fff3b8,#ffd23f 75%);clip-path:circle(0 at 50% 100%)}
+.ok #light{animation:on 1.1s ease-out forwards}
+.sad #light{animation:off 3.5s ease-in-out forwards}
+@keyframes on{to{clip-path:circle(150% at 50% 100%)}}
+@keyframes off{from{clip-path:none;opacity:1}to{clip-path:none;opacity:0}}
+.ok h1,.sad h1{animation:none}
+html:has(.sad){background:#121316}
+.sad h1,.sad p{color:#7f828b;transition:color 3.5s ease-in-out}
+@media (prefers-reduced-motion:reduce){h1{animation:none}#light{animation-duration:.01s!important}.sad h1,.sad p{transition:none}}
+</style></head><body>
+<div id="light"></div>
+<h1>{{WORDS}}</h1>
+<p>{{PCT}}% left.</p>
+<script>
+var h = document.querySelector('h1'), p = document.querySelector('p'), words = h.textContent;
+function fit() {
+  var s = 14;
+  do { h.style.fontSize = s + 'vw'; s -= 0.5; }
+  while (s > 3 && (h.offsetHeight > innerHeight * 0.7 || h.scrollWidth > h.clientWidth));
+}
+fit(); addEventListener('resize', fit);
+// Only Chromium browsers can read the battery. Elsewhere the page just stays as it is.
+if (navigator.getBattery) navigator.getBattery().then(function (b) {
+  var was = false, sad = false, timer;
+  function show(mood, text, note) {
+    document.body.className = mood;
+    h.textContent = text;
+    p.textContent = Math.round(b.level * 100) + '%' + note;
+    fit();
+  }
+  function draw() {
+    if (b.charging) { sad = false; clearTimeout(timer); }
+    else if (was) { sad = true; timer = setTimeout(function () { sad = false; draw(); }, 9000); }
+    was = b.charging;
+    if (b.charging) show('ok', 'Oh. You do care.', ' and charging.');
+    else if (sad) show('sad', 'Oh. You are leaving.', ' left. It was nice while it lasted.');
+    else show('', words, ' left.');
+  }
+  draw(); b.onlevelchange = b.onchargingchange = draw;
+});
+</script></body></html>
