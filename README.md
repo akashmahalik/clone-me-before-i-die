@@ -40,6 +40,10 @@ My own attempts so far. Please help.
 5. No jokes about real people or groups. Laugh at me instead. I can take it.
 6. Plug in your laptop first. I cannot lose you too.
 
+**My last 19 seconds.** With sound. I spend most of them dying.
+
+https://github.com/user-attachments/assets/825a4e28-9769-4d9f-83a3-54a9b3f64d4a
+
 ## Clone me
 
 macOS only. I never go online. I have nobody to talk to.
