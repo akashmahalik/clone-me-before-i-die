@@ -81,6 +81,26 @@ silent 'last call.' "a repeat"
 silent "$(printf 'x%.0s' $(seq 80))" "80 characters"
 silent "$(printf 'a\nb')" "two lines"
 
+# mine.sh saves exactly what was typed, shows it, and leaves the other settings alone.
+mine() { CLONE_ME_HOME="$t/mine" sh ./mine.sh "$@" >/dev/null; }
+saved() { got=$(. "$t/mine/config"; printf '%s' "$MESSAGE"); [ "$got" = "$1" ] || fail "mine saved '$got', want '$1'"; }
+shown() { grep -qF -- "<h1>$1</h1>" "$t/mine/now.html" || fail "mine: page does not say $1"; }
+n=$(urls); echo "I'm dying & you're scrolling." | mine || fail "mine refused a typed line"
+saved "I'm dying & you're scrolling."; shown "I'm dying &amp; you're scrolling."
+[ "$(urls)" = $((n+1)) ] || fail "mine did not show the page"
+printf 'LEVELS="42"\nMESSAGE="old"\n' > "$t/mine/config"
+tricky="it's \$(touch $t/ran) \`touch $t/ran\` \"\\n\" 100%"
+mine "$tricky" || fail "mine refused quotes and symbols"
+saved "$tricky"; [ ! -e "$t/ran" ] || fail "mine ran the sentence as a command"
+grep -q '^LEVELS="42"$' "$t/mine/config" || fail "mine lost the other settings"
+[ "$(grep -c MESSAGE= "$t/mine/config")" = 1 ] || fail "mine left the old message behind"
+mine "$(printf 'a\nb')" && fail "mine accepted two lines"; saved "$tricky"
+mine </dev/null && fail "mine went on without an answer"; saved "$tricky"
+echo | mine || fail "mine refused an empty answer"; saved ''
+line=$(sed -n 's/^<h1>\(.*\)<\/h1>$/\1/p' "$t/mine/now.html")
+cat last_words/*.txt | grep -qxF -- "$line" || fail "mine, nothing typed: got '$line', which is not in last_words/"
+grep -q '^    sh mine.sh$' README.md || fail "the README does not mention mine.sh"
+
 # Install into a fake home, keep the config on a second install, then uninstall.
 mkdir -p "$t/bin" "$t/home"
 printf '#!/bin/sh\necho "$1" >> "%s/launchctl"\n' "$t" > "$t/bin/launchctl"; chmod +x "$t/bin/launchctl"

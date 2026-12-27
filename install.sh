@@ -25,5 +25,6 @@ EOF
 launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$plist"
 echo "Installed. I will be watching the battery."
+echo "Want to choose my last words? sh mine.sh"
 echo "Settings: $app/config"
 echo "See it now: sh $app/charge_alert.sh preview"

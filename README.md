@@ -59,8 +59,20 @@ Want to rehearse the funeral? `sh app/charge_alert.sh preview`
 
 ## Make it yours
 
-My last wishes are in `~/.clone-me-before-i-die/config`. You can change them.
-I am in no position to argue.
+### Quick, I am fading
+
+Choose my last words yourself:
+
+    sh mine.sh
+
+I ask what you want to hear. You type it. I say it back immediately, because I
+may not get another chance.
+
+### Oh, look at you with your 80 percent
+
+Must be nice. Take your time. My last wishes are in
+`~/.clone-me-before-i-die/config`. You can change them. I am in no position to
+argue.
 
     MESSAGE=""          # leave it empty and strangers will speak for me
     LEVELS="10 5 3"     # when I start begging, in percent

@@ -30,7 +30,8 @@ function fit() {
 fit(); addEventListener('resize', fit);
 // Only Chromium browsers can read the battery. Elsewhere the page just stays as it is.
 if (navigator.getBattery) navigator.getBattery().then(function (b) {
-  var was = false, sad = false, timer;
+  // Opened while charging, as in a preview: say the words until the cable moves.
+  var was = b.charging, held = was, sad = false, timer;
   function show(mood, text, note) {
     document.body.className = mood;
     h.textContent = text;
@@ -38,6 +39,8 @@ if (navigator.getBattery) navigator.getBattery().then(function (b) {
     fit();
   }
   function draw() {
+    if (held && b.charging) return;
+    held = false;
     if (b.charging) { sad = false; clearTimeout(timer); }
     else if (was) { sad = true; timer = setTimeout(function () { sad = false; draw(); }, 9000); }
     was = b.charging;
