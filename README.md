@@ -42,7 +42,7 @@ My own attempts so far. Please help.
 
 **My last 19 seconds.** With sound. I spend most of them dying.
 
-https://github.com/user-attachments/assets/825a4e28-9769-4d9f-83a3-54a9b3f64d4a
+https://github.com/user-attachments/assets/0b19f030-98cc-4258-841e-846dddcc786e
 
 ## Clone me
 
